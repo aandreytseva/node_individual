@@ -1,0 +1,113 @@
+<%- include('../partials/header') %>
+<% function sel(a, b) { return String(a) === String(b) ? 'selected' : ''; } %>
+
+<div class="page-head">
+  <h1>Автомобили</h1>
+  <% if (isAdmin) { %>
+    <a href="/cars/new" class="btn">+ Добавить автомобиль</a>
+  <% } %>
+</div>
+
+<%- include('../partials/errors') %>
+
+<form action="/cars" method="GET" class="card filters">
+  <label class="wide">Поиск
+    <input type="search" name="q" value="<%= filters.q %>" placeholder="Модель, марка, VIN или цвет">
+  </label>
+  <label>Марка
+    <select name="brandId">
+      <option value="">Все</option>
+      <% brands.forEach(function (b) { %>
+        <option value="<%= b.id %>" <%= sel(filters.brandId, b.id) %>><%= b.name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Кузов
+    <select name="bodyType">
+      <option value="">Все</option>
+      <% options.BODY_TYPES.forEach(function (v) { %><option <%= sel(filters.bodyType, v) %>><%= v %></option><% }) %>
+    </select>
+  </label>
+  <label>Топливо
+    <select name="fuelType">
+      <option value="">Все</option>
+      <% options.FUEL_TYPES.forEach(function (v) { %><option <%= sel(filters.fuelType, v) %>><%= v %></option><% }) %>
+    </select>
+  </label>
+  <label>Статус
+    <select name="status">
+      <option value="">Все</option>
+      <% options.STATUSES.forEach(function (v) { %><option <%= sel(filters.status, v) %>><%= v %></option><% }) %>
+    </select>
+  </label>
+  <label>Цена от, €
+    <input type="number" name="minPrice" min="0" value="<%= filters.minPrice %>">
+  </label>
+  <label>Цена до, €
+    <input type="number" name="maxPrice" min="0" value="<%= filters.maxPrice %>">
+  </label>
+  <label>Сортировка
+    <select name="sort">
+      <% Object.keys(options.SORT_FIELDS).forEach(function (key) { %>
+        <option value="<%= key %>" <%= sel(filters.sort, key) %>><%= options.SORT_FIELDS[key] %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Порядок
+    <select name="order">
+      <option value="asc" <%= sel(filters.order, 'asc') %>>По возрастанию</option>
+      <option value="desc" <%= sel(filters.order, 'desc') %>>По убыванию</option>
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button type="submit" class="btn">Применить</button>
+    <a href="/cars" class="btn btn-outline">Сбросить</a>
+  </div>
+</form>
+
+<p class="muted">Найдено автомобилей: <strong><%= cars.length %></strong></p>
+
+<% if (!cars.length) { %>
+  <div class="card empty">По вашему запросу ничего не найдено.</div>
+<% } else { %>
+  <div class="table-wrap card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Марка и модель</th>
+          <th>Год</th>
+          <th>Кузов</th>
+          <th>Топливо</th>
+          <th>Пробег</th>
+          <th>Статус</th>
+          <th class="right">Цена</th>
+          <% if (isAdmin) { %><th></th><% } %>
+        </tr>
+      </thead>
+      <tbody>
+        <% cars.forEach(function (car) { %>
+          <tr>
+            <td><a href="/cars/<%= car.id %>"><strong><%= car.brand.name %></strong> <%= car.model %></a></td>
+            <td><%= car.year %></td>
+            <td><%= car.bodyType %></td>
+            <td><%= car.fuelType %></td>
+            <td><%= formatNumber(car.mileage) %> км</td>
+            <td><span class="status status-<%= statusClass(car.status) %>"><%= car.status %></span></td>
+            <td class="right nowrap"><%= formatPrice(car.price) %></td>
+            <% if (isAdmin) { %>
+              <td class="row-actions">
+                <a href="/cars/<%= car.id %>/edit" class="btn btn-small btn-outline">Изменить</a>
+                <form action="/cars/<%= car.id %>/delete" method="POST" class="inline-form"
+                      data-confirm="Удалить автомобиль <%= car.brand.name %> <%= car.model %>?">
+                  <button type="submit" class="btn btn-small btn-danger">Удалить</button>
+                </form>
+              </td>
+            <% } %>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

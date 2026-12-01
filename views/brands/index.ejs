@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Марки</h1>
+  <% if (isAdmin) { %>
+    <a href="/brands/new" class="btn">+ Добавить марку</a>
+  <% } %>
+</div>
+
+<form action="/brands" method="GET" class="card filters">
+  <label class="wide">Поиск
+    <input type="search" name="q" value="<%= q %>" placeholder="Название или страна">
+  </label>
+  <div class="filter-actions">
+    <button type="submit" class="btn">Найти</button>
+    <a href="/brands" class="btn btn-outline">Сбросить</a>
+  </div>
+</form>
+
+<% if (!brands.length) { %>
+  <div class="card empty">Марки не найдены.</div>
+<% } else { %>
+  <div class="grid">
+    <% brands.forEach(function (brand) { %>
+      <article class="card brand-card">
+        <h2><a href="/brands/<%= brand.id %>"><%= brand.name %></a></h2>
+        <p class="muted"><%= brand.country %> · с <%= brand.foundedYear %> г.</p>
+        <p>Автомобилей: <strong><%= brand.get('carCount') %></strong> · гарантия <%= brand.warrantyYears %> г.</p>
+        <div class="row-actions">
+          <a href="/brands/<%= brand.id %>" class="btn btn-small btn-outline">Подробнее</a>
+          <% if (isAdmin) { %>
+            <a href="/brands/<%= brand.id %>/edit" class="btn btn-small btn-outline">Изменить</a>
+            <form action="/brands/<%= brand.id %>/delete" method="POST" class="inline-form"
+                  data-confirm="Удалить марку <%= brand.name %>?">
+              <button type="submit" class="btn btn-small btn-danger">Удалить</button>
+            </form>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<h1>Статистика автосалона</h1>
+
+<div class="stat-tiles">
+  <div class="card stat">
+    <div class="stat-label">Всего автомобилей</div>
+    <div class="stat-value"><%= stats.totalCars %></div>
+    <div class="muted">марок: <%= stats.totalBrands %>, пользователей: <%= stats.totalUsers %></div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Средняя цена</div>
+    <div class="stat-value"><%= formatPrice(stats.avgPrice) %></div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Стоимость авто в наличии</div>
+    <div class="stat-value"><%= formatPrice(stats.inStockValue) %></div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Средний пробег</div>
+    <div class="stat-value"><%= formatNumber(stats.avgMileage) %> км</div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2>По статусу</h2>
+    <% stats.byStatus.forEach(function (row) { %>
+      <% var pct = stats.totalCars ? Math.round(row.count / stats.totalCars * 100) : 0; %>
+      <div class="bar-row">
+        <span class="bar-label"><%= row.status %></span>
+        <div class="bar"><div class="bar-fill" style="width: <%= pct %>%"></div></div>
+        <span class="bar-value"><%= row.count %></span>
+      </div>
+    <% }) %>
+  </section>
+
+  <section class="card">
+    <h2>По типу топлива</h2>
+    <% stats.byFuel.forEach(function (row) { %>
+      <% var pct = stats.totalCars ? Math.round(row.count / stats.totalCars * 100) : 0; %>
+      <div class="bar-row">
+        <span class="bar-label"><%= row.fuelType %></span>
+        <div class="bar"><div class="bar-fill" style="width: <%= pct %>%"></div></div>
+        <span class="bar-value"><%= row.count %></span>
+      </div>
+    <% }) %>
+  </section>
+</div>
+
+<div class="grid grid-3">
+  <% [['Самый дорогой', stats.mostExpensive], ['Самый доступный', stats.cheapest], ['Самый новый', stats.newest]].forEach(function (item) { %>
+    <section class="card">
+      <div class="stat-label"><%= item[0] %></div>
+      <% if (item[1]) { %>
+        <h3><a href="/cars/<%= item[1].id %>"><%= item[1].brand.name %> <%= item[1].model %></a></h3>
+        <p class="muted"><%= item[1].year %> г. · <%= formatNumber(item[1].mileage) %> км</p>
+        <div class="price"><%= formatPrice(item[1].price) %></div>
+      <% } else { %>
+        <p class="muted">Нет данных</p>
+      <% } %>
+    </section>
+  <% }) %>
+</div>
+
+<section class="card">
+  <h2>По маркам</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Марка</th><th class="right">Автомобилей</th><th class="right">Средняя цена</th></tr></thead>
+      <tbody>
+        <% stats.byBrand.forEach(function (row) { %>
+          <tr>
+            <td><a href="/brands/<%= row.id %>"><%= row.name %></a></td>
+            <td class="right"><%= row.carCount %></td>
+            <td class="right"><%= row.avgPrice ? formatPrice(row.avgPrice) : '—' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<p class="breadcrumbs"><a href="/cars">Автомобили</a> / <%= car.brand.name %> <%= car.model %></p>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h1><%= car.brand.name %> <%= car.model %></h1>
+      <span class="status status-<%= statusClass(car.status) %>"><%= car.status %></span>
+    </div>
+    <div class="price-big"><%= formatPrice(car.price) %></div>
+  </div>
+
+  <dl class="props">
+    <dt>Год выпуска</dt><dd><%= car.year %></dd>
+    <dt>Пробег</dt><dd><%= formatNumber(car.mileage) %> км</dd>
+    <dt>Кузов</dt><dd><%= car.bodyType %></dd>
+    <dt>Топливо</dt><dd><%= car.fuelType %></dd>
+    <dt>Коробка передач</dt><dd><%= car.transmission %></dd>
+    <dt>Цвет</dt><dd><%= car.color %></dd>
+    <dt>VIN</dt><dd class="mono"><%= car.vin %></dd>
+    <dt>Добавлен</dt><dd><%= formatDate(car.createdAt) %></dd>
+  </dl>
+
+  <% if (car.description) { %>
+    <h3>Описание</h3>
+    <p><%= car.description %></p>
+  <% } %>
+
+  <% if (isAdmin) { %>
+    <div class="form-actions">
+      <a href="/cars/<%= car.id %>/edit" class="btn">Редактировать</a>
+      <form action="/cars/<%= car.id %>/delete" method="POST" class="inline-form"
+            data-confirm="Удалить автомобиль <%= car.brand.name %> <%= car.model %>? Это действие нельзя отменить.">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Марка: <a href="/brands/<%= car.brand.id %>"><%= car.brand.name %></a></h2>
+  <dl class="props">
+    <dt>Страна</dt><dd><%= car.brand.country %></dd>
+    <dt>Год основания</dt><dd><%= car.brand.foundedYear %></dd>
+    <dt>Гарантия</dt><dd><%= car.brand.warrantyYears %> г.</dd>
+  </dl>
+</section>
+
+<%- include('../partials/footer') %>

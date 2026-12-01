@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1><%= title %></h1>
+  <%- include('../partials/brandForm', { action: '/brands/' + brand.id + '/edit', submitLabel: 'Сохранить изменения' }) %>
+</section>
+
+<%- include('../partials/footer') %>

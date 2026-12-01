@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>Автосалон AutoDrive</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Auto<span>Drive</span></a>
+    <nav class="nav">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Главная</a>
+      <a href="/cars" class="<%= currentPath.startsWith('/cars') ? 'active' : '' %>">Автомобили</a>
+      <a href="/brands" class="<%= currentPath.startsWith('/brands') ? 'active' : '' %>">Марки</a>
+      <% if (currentUser) { %>
+        <a href="/statistics" class="<%= currentPath === '/statistics' ? 'active' : '' %>">Статистика</a>
+      <% } %>
+    </nav>
+    <div class="user-menu">
+      <% if (currentUser) { %>
+        <a href="/profile" class="user-link">
+          <%= currentUser.name %>
+          <span class="badge <%= currentUser.role === 'admin' ? 'badge-admin' : 'badge-user' %>"><%= currentUser.role %></span>
+        </a>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn-small btn-outline">Выйти</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-small btn-outline">Вход</a>
+        <a href="/register" class="btn btn-small">Регистрация</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<div id="notifications" class="notifications" aria-live="polite"></div>
+
+<main class="container main">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>"><%= flash.text %></div>
+  <% } %>

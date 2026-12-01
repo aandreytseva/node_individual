@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="card profile">
+  <h1>Профиль</h1>
+  <dl class="props">
+    <dt>Имя</dt><dd><%= user.name %></dd>
+    <dt>Email</dt><dd><%= user.email %></dd>
+    <dt>Роль</dt>
+    <dd>
+      <span class="badge <%= user.role === 'admin' ? 'badge-admin' : 'badge-user' %>"><%= user.role %></span>
+      <%= user.role === 'admin' ? 'администратор' : 'пользователь' %>
+    </dd>
+    <dt>Дата регистрации</dt><dd><%= formatDate(user.createdAt) %></dd>
+    <dt>Последний вход</dt><dd><%= formatDate(user.lastLogin) %></dd>
+  </dl>
+</section>
+
+<%- include('partials/footer') %>

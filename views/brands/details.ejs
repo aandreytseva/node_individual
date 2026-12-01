@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<p class="breadcrumbs"><a href="/brands">Марки</a> / <%= brand.name %></p>
+
+<section class="card">
+  <h1><%= brand.name %></h1>
+  <dl class="props">
+    <dt>Страна</dt><dd><%= brand.country %></dd>
+    <dt>Год основания</dt><dd><%= brand.foundedYear %></dd>
+    <dt>Гарантия</dt><dd><%= brand.warrantyYears %> г.</dd>
+    <dt>Автомобилей</dt><dd><%= brand.cars.length %></dd>
+  </dl>
+  <% if (brand.description) { %><p><%= brand.description %></p><% } %>
+
+  <% if (isAdmin) { %>
+    <div class="form-actions">
+      <a href="/brands/<%= brand.id %>/edit" class="btn">Редактировать</a>
+      <a href="/cars/new?brandId=<%= brand.id %>" class="btn btn-outline">+ Автомобиль этой марки</a>
+      <form action="/brands/<%= brand.id %>/delete" method="POST" class="inline-form"
+            data-confirm="Удалить марку <%= brand.name %>? Это действие нельзя отменить.">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Автомобили марки <%= brand.name %></h2>
+  <% if (!brand.cars.length) { %>
+    <p class="muted">У этой марки пока нет автомобилей.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Модель</th><th>Год</th><th>Кузов</th><th>Пробег</th><th>Статус</th><th class="right">Цена</th></tr>
+        </thead>
+        <tbody>
+          <% brand.cars.forEach(function (car) { %>
+            <tr>
+              <td><a href="/cars/<%= car.id %>"><%= car.model %></a></td>
+              <td><%= car.year %></td>
+              <td><%= car.bodyType %></td>
+              <td><%= formatNumber(car.mileage) %> км</td>
+              <td><span class="status status-<%= statusClass(car.status) %>"><%= car.status %></span></td>
+              <td class="right nowrap"><%= formatPrice(car.price) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

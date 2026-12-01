@@ -1,0 +1,23 @@
+<%# Общая форма марки для create и edit. Параметры: action, submitLabel, brand %>
+<%- include('errors') %>
+<form action="<%= action %>" method="POST" class="form-grid" novalidate>
+  <label>Название *
+    <input type="text" name="name" value="<%= brand.name || '' %>" maxlength="100" required>
+  </label>
+  <label>Страна *
+    <input type="text" name="country" value="<%= brand.country || '' %>" maxlength="100" required>
+  </label>
+  <label>Год основания *
+    <input type="number" name="foundedYear" value="<%= brand.foundedYear || '' %>" min="1800" required>
+  </label>
+  <label>Гарантия, лет *
+    <input type="number" name="warrantyYears" value="<%= brand.warrantyYears !== undefined && brand.warrantyYears !== null ? brand.warrantyYears : '' %>" min="0" max="15" required>
+  </label>
+  <label class="full">Описание
+    <textarea name="description" rows="4" maxlength="2000"><%= brand.description || '' %></textarea>
+  </label>
+  <div class="full form-actions">
+    <button type="submit" class="btn"><%= submitLabel %></button>
+    <a href="<%= brand.id ? '/brands/' + brand.id : '/brands' %>" class="btn btn-outline">Отмена</a>
+  </div>
+</form>

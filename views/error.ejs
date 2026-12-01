@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+
+<section class="card error-page">
+  <div class="error-code"><%= status %></div>
+  <h1><%= status === 409 ? 'Конфликт данных' : status === 400 ? 'Некорректный запрос' : 'Ошибка' %></h1>
+  <p><%= message %></p>
+  <a href="javascript:history.back()" class="btn btn-outline">Назад</a>
+  <a href="/" class="btn">На главную</a>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,69 @@
+<%# Общая форма автомобиля для create и edit. Параметры: action, submitLabel, car, brands, options %>
+<%- include('errors') %>
+<% function sel(a, b) { return String(a) === String(b) ? 'selected' : ''; } %>
+<form action="<%= action %>" method="POST" class="form-grid" novalidate>
+  <label>Марка *
+    <select name="brandId" required>
+      <option value="">— выберите марку —</option>
+      <% brands.forEach(function (b) { %>
+        <option value="<%= b.id %>" <%= sel(car.brandId, b.id) %>><%= b.name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Модель *
+    <input type="text" name="model" value="<%= car.model || '' %>" maxlength="100" required>
+  </label>
+  <label>VIN * <small class="muted">(17 символов)</small>
+    <input type="text" name="vin" value="<%= car.vin || '' %>" maxlength="17" class="mono" required>
+  </label>
+  <label>Год выпуска *
+    <input type="number" name="year" value="<%= car.year || '' %>" min="<%= options.MIN_YEAR %>" required>
+  </label>
+  <label>Цена, € *
+    <input type="number" name="price" value="<%= car.price || '' %>" min="0" step="100" required>
+  </label>
+  <label>Пробег, км *
+    <input type="number" name="mileage" value="<%= car.mileage !== undefined && car.mileage !== null ? car.mileage : '' %>" min="0" required>
+  </label>
+  <label>Тип кузова *
+    <select name="bodyType" required>
+      <option value="">— выберите —</option>
+      <% options.BODY_TYPES.forEach(function (v) { %>
+        <option <%= sel(car.bodyType, v) %>><%= v %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Топливо *
+    <select name="fuelType" required>
+      <option value="">— выберите —</option>
+      <% options.FUEL_TYPES.forEach(function (v) { %>
+        <option <%= sel(car.fuelType, v) %>><%= v %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Коробка передач *
+    <select name="transmission" required>
+      <option value="">— выберите —</option>
+      <% options.TRANSMISSIONS.forEach(function (v) { %>
+        <option <%= sel(car.transmission, v) %>><%= v %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Цвет *
+    <input type="text" name="color" value="<%= car.color || '' %>" maxlength="50" required>
+  </label>
+  <label>Статус *
+    <select name="status" required>
+      <% options.STATUSES.forEach(function (v) { %>
+        <option <%= sel(car.status, v) %>><%= v %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="full">Описание
+    <textarea name="description" rows="4" maxlength="2000"><%= car.description || '' %></textarea>
+  </label>
+  <div class="full form-actions">
+    <button type="submit" class="btn"><%= submitLabel %></button>
+    <a href="<%= car.id ? '/cars/' + car.id : '/cars' %>" class="btn btn-outline">Отмена</a>
+  </div>
+</form>

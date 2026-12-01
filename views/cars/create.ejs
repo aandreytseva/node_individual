@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1>Новый автомобиль</h1>
+  <% if (!brands.length) { %>
+    <div class="alert alert-info">Сначала <a href="/brands/new">добавьте марку</a> — автомобиль обязательно относится к марке.</div>
+  <% } else { %>
+    <%- include('../partials/carForm', { action: '/cars', submitLabel: 'Добавить автомобиль' }) %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

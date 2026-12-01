@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Автосалон AutoDrive</h1>
+  <p>Новые автомобили и автомобили с пробегом. Сейчас в наличии <strong><%= carCount %></strong> авто от <strong><%= brandCount %></strong> марок.</p>
+  <div class="hero-actions">
+    <a href="/cars" class="btn">Смотреть автомобили</a>
+    <a href="/brands" class="btn btn-outline">Все марки</a>
+  </div>
+</section>
+
+<h2>Последние поступления</h2>
+<% if (!latestCars.length) { %>
+  <div class="card empty">Сейчас нет автомобилей в наличии.</div>
+<% } else { %>
+  <div class="grid">
+    <% latestCars.forEach(function (car) { %>
+      <article class="card car-card">
+        <div class="car-card-head">
+          <h3><a href="/cars/<%= car.id %>"><%= car.brand.name %> <%= car.model %></a></h3>
+          <span class="muted"><%= car.year %></span>
+        </div>
+        <p class="muted"><%= car.bodyType %> · <%= car.fuelType %> · <%= car.transmission %> · <%= formatNumber(car.mileage) %> км</p>
+        <div class="price"><%= formatPrice(car.price) %></div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
